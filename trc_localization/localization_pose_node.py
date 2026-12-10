@@ -1,9 +1,9 @@
 """位置推定の結果を、ハード担当の設計資料の /localization/pose の形で出す。
 
-/odometry/global（nav_msgs/Odometry）の位置・向きと共分散を、そのまま
+/localization/odometry/global（nav_msgs/Odometry）の位置・向きと共分散を、そのまま
 geometry_msgs/PoseWithCovarianceStamped（frame_id = map）にする。車体状態の集約（telemetry_node）などが使う。
 
-入力:  odometry           nav_msgs/Odometry（launch で /odometry/global につなぐ）
+入力:  odometry           nav_msgs/Odometry（launch で /localization/odometry/global につなぐ）
 出力:  pose               geometry_msgs/PoseWithCovarianceStamped（launch で /localization/pose につなぐ）
 """
 

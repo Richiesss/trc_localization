@@ -6,8 +6,8 @@
                                                   rtk_fixed / clas_fixed）で RTK Fix と Float を分ける（1 Hz）
 （測位の状態ごとに分けた /gnss・/gnss/fix・/gnss/clas は読まない）
 次を出す:
-  /gnss/checked  sensor_msgs/NavSatFix  有効な測位だけ。位置推定（navsat_transform・向きの初期化）はこれを使う
-  /gnss/quality  std_msgs/UInt8         GGA の Fix quality と同じ番号（経路計画・制御履歴・地上局に使う）
+  /localization/gnss/checked  sensor_msgs/NavSatFix  有効な測位だけ。位置推定（navsat_transform・向きの初期化）はこれを使う
+  /localization/gnss/quality  std_msgs/UInt8         GGA の Fix quality と同じ番号（経路計画・制御履歴・地上局に使う）
                                         0 未測位 / 1 単独 / 2 DGPS・SBAS / 4 RTK Fix / 5 RTK Float
 
 /gnss/best の status は RTK の Fix も Float も GBAS_FIX なので、Fix かどうかは診断の fix_mode で決める。

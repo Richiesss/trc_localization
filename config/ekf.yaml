@@ -2,9 +2,9 @@
 #
 #   ekf_odom : LiDARオドメトリ + IMU を融合 → odom→base_link（滑らかだが、走るほどずれる）
 #   ekf_map  : 上に GNSS を加える          → map→odom（GNSS でずれを直す）
-#   navsat_transform : GNSS の緯度経度を map 座標に変換（/odometry/gps）
+#   navsat_transform : GNSS の緯度経度を map 座標に変換（/localization/odometry/gps）
 #
-# LiDAR オドメトリ（位置）は odom_to_twist_node で速度（/lidar/twist）にしてから両方の EKF に入れる。
+# LiDAR オドメトリ（位置）は odom_to_twist_node で速度（/localization/lidar/twist）にしてから両方の EKF に入れる。
 # トピック名は launch/localization.launch.py の引数で差し替えられる。
 # 配列の順番: [x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az]
 
@@ -28,7 +28,7 @@ ekf_odom:
     # ローバー基準の前後・左右の速さを使う。回転の速さは IMU の方が正確なので IMU だけから取る。
     # （位置の差分 differential は使わない：
     # ekf_map では差分を自分の map→odom で回してから使うため、向きのずれが自己増幅した）
-    odom0: /lidar/twist
+    odom0: /localization/lidar/twist
     odom0_config: [false, false, false,
                    false, false, false,
                    true,  true,  false,
@@ -37,7 +37,7 @@ ekf_odom:
     odom0_differential: false
     odom0_queue_size: 10
 
-    # L2 内蔵 IMU を imu_level_node で水平面の回転の速さに直したもの（/imu/level。launch で差し替え）。
+    # L2 内蔵 IMU を imu_level_node で水平面の回転の速さに直したもの（/localization/imu/level。launch で差し替え）。
     # 北の基準がないので、回転の速さ（vyaw）だけ使う
     imu0: /unilidar/imu
     imu0_config: [false, false, false,
@@ -65,7 +65,7 @@ ekf_map:
     base_link_frame: base_link
     world_frame: map
 
-    odom0: /lidar/twist
+    odom0: /localization/lidar/twist
     odom0_config: [false, false, false,
                    false, false, false,
                    true,  true,  false,
@@ -105,7 +105,7 @@ ekf_map:
                                0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.0,
                                0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.015]
 
-    odom1: /odometry/gps
+    odom1: /localization/odometry/gps
     odom1_config: [true,  true,  false,
                    false, false, false,
                    false, false, false,
