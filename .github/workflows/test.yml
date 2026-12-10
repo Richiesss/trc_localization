@@ -1,0 +1,13 @@
+# PR と main への push のたびに、ビルドと単体テストを回す。
+# 中身は trc2027-rover の workflow：ほかの機能は main、このリポジトリだけ PR の版でそろえて、全部をビルド・試験する
+# （ほかの機能のテスト・境目の試験で、つなぎ目が壊れていないかも分かる）。
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    uses: Richiesss/trc2027-rover/.github/workflows/test.yml@main
