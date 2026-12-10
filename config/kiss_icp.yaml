@@ -1,6 +1,6 @@
 # KISS-ICP（LiDAR オドメトリ）の設定。launch/lidar_odometry.launch.py から読み込む。
 # ROS まわりの設定（座標系・TF）は launch ファイルの側で決めている。
-kiss_icp_node:
+/**/kiss_icp_node:      # 名前空間（localization）が付いても当たるように
   ros__parameters:
     data:
       deskew: false        # 点ごとの時刻で動きの歪みを補正する。L2 の点群に時刻が入っているか確認してから true を試す
